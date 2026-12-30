@@ -4728,7 +4728,7 @@ function buildInterior(kind, seed, level=0) {
   }
   const box=(x,y,z,w,h,d,c,r=0)=>block(x,y,z,w,h,d,c,'solid',r);
   const glow=(x,y,z,w,h,d,c,r=0)=>block(x,y,z,w,h,d,c,'glow',r);
-  function hit(x,z,w,d){boxes.push([x-w/2,z-d/2,x+w/2,z+d/2])}
+  function hit(x,z,w,d){boxes.push([x-w/2,x+w/2,z-d/2,z+d/2])}
   function patch(x,y,z,w,h,color,tag,rot=0,horizontal=false){
     const b=batch(tag),off=b.p.length/3,c=colors[color]||(colors[color]=new T.Color(color).convertSRGBToLinear());
     const co=Math.cos(rot),si=Math.sin(rot);
@@ -5303,7 +5303,7 @@ function block(i,j){
  let floors=([1,4,2,2,5,1,1,1,4,2,3,2][k])+(k===1||k===4||k===8?~~(r()*(zone?3:9)):0)
  const w=k===0?14.4:r()<.5?14.4:21.6,d=k===0?14:16.5,h=floors*3.6,cx=p.x-p.nx*d/2,cz=p.z-p.nz*d/2,dx=(p.nx?d:w)/2,dz=(p.nz?d:w)/2
  let home={...p,k,id,m,floors,w,d,h,cx,cz,g,style:k===0?2:k===4?4:k===6?3:~~(r()*5),label:names[k]+' · '+(g%890+101)}
- b.houses.push(home);b.colliders.push([cx-dx,cz-dz,cx+dx,cz+dz])
+ b.houses.push(home);b.colliders.push([cx-dx,cx+dx,cz-dz,cz+dz])
  }
  b.park=!b.houses.length
  let nc=b.park?1:zone===0?3:2
@@ -5313,10 +5313,10 @@ function block(i,j){
  let px=x+(dir?t:4.95),pz=z+(dir?4.95:first?46:t)
  b.cars.push({id:key+':'+n,k:kind,x:px,z:pz,a:(dir?pi/2:0)+(rng()-.5)*.09})
  }
- function bush(px,pz,k,h,a){b.plants.push({x:px,z:pz,k,h,a});if(k<4)b.colliders.push([px-.22,pz-.22,px+.22,pz+.22])}
+ function bush(px,pz,k,h,a){b.plants.push({x:px,z:pz,k,h,a});if(k<4)b.colliders.push([px-.22,px+.22,pz-.22,pz+.22])}
  for(let n=0;n<(b.park?65:23);n++){
  let px=x+10+rng()*76,pz=z+10+rng()*76
- if(b.houses.some(o=>Math.abs(px-o.cx)<(o.nx?o.d:o.w)*.5+1.2&&Math.abs(pz-o.cz)<(o.nz?o.d:o.w)*.5+1.2))continue
+ if(b.houses.some(o=>Math.hypot(px-o.x,pz-o.z)<3||Math.abs(px-o.cx)<(o.nx?o.d:o.w)*.5+1.2&&Math.abs(pz-o.cz)<(o.nz?o.d:o.w)*.5+1.2))continue
  let t=rng();bush(px,pz,t<.43?5:t<.63?3:~~(rng()*3),t<.43?1+rng()*2:7+rng()*10,rng()*pi)
  }
  for(let s=0;s<8;s++){
@@ -5325,7 +5325,7 @@ function block(i,j){
  }
  function obj(id,xx,zz,w,h,d,r=0){
  let px=x+xx,pz=z+zz;b.objects.push([id,px,0,pz,w,h,d,r])
- let hw=(r?w:d)*.5,hd=(r?d:w)*.5;b.colliders.push([px-hd,pz-hw,px+hd,pz+hw])}
+ let side=Math.abs(sin(r))>.5,hw=(side?w:d)*.5,hd=(side?d:w)*.5;b.colliders.push([px-hd,px+hd,pz-hw,pz+hw])}
  if(!b.park){obj('green-metal-dumpster',35,15,2.1,1.52,1.35);obj(seed%3?'outdoor-vending-machine':'atm-machine',10.8,54,1.08,2,.74,-pi/2)
  if(seed%4===1)obj('bus-stop-shelter',48,8.2,5.65,2.84,1.8,pi)}
  cache.set(key,b);return b
@@ -5530,7 +5530,7 @@ function save(){
  try{let s=db.transaction('progress','readwrite').objectStore('progress').put(state,saveKey);s.onerror=()=>storageOk=false}catch{storageOk=false}
 }
 addEventListener('pagehide',save)
-function inBox(x,z,b,r){return (x-clamp(x,b[0],b[2]))**2+(z-clamp(z,b[1],b[3]))**2<r*r}
+function inBox(x,z,b,r){return (x-clamp(x,b[0],b[1]))**2+(z-clamp(z,b[2],b[3]))**2<r*r}
 function carDist(x,z,c){
  const dx=x-c.x,dz=z-c.z,u=dx*cos(c.a)+dz*sin(c.a),v=dx*sin(c.a)-dz*cos(c.a),spec=cars[c.k]
  return Math.hypot(Math.max(0,Math.abs(u)-spec[2]/2),Math.max(0,Math.abs(v)-spec[4]/2))
@@ -5868,7 +5868,7 @@ function radar(c,full=false){
  let a=(q.x-center.x)*sc,b=(q.z-center.z)*sc,f=full?Math.max(1,Math.abs(a)/(w/2-18),Math.abs(b)/(h/2-18)):Math.max(1,Math.hypot(a,b)/145)
  c.save();c.translate(w/2+a/f,h/2+b/f);c.rotate(pi/4);c.fillStyle=col;c.fillRect(-10,-10,20,20);c.strokeStyle='#19201c';c.lineWidth=3;c.strokeRect(-10,-10,20,20);c.restore()
  }
- if(!full&&inside){center=at(0,0);rect(-8,-7,16,14,'#2d4240');for(let b of levelGroup.boxes)rect(b[0],b[1],b[2]-b[0],b[3]-b[1],'#849287');rect(-1,6.5,2,.6,'#7de8ca');rect(4,6.5,2,.6,'#efdaa6')}
+ if(!full&&inside){center=at(0,0);rect(-8,-7,16,14,'#2d4240');for(let b of levelGroup.boxes)rect(b[0],b[2],b[1]-b[0],b[3]-b[2],'#849287');rect(-1,6.5,2,.6,'#7de8ca');rect(4,6.5,2,.6,'#efdaa6')}
  else {
  let dx=w*.5/sc,dz=h*.5/sc,start=Math.floor((center.x-dx)/S),end=Math.ceil((center.x+dx)/S),top=Math.floor((center.z-dz)/S),bottom=Math.ceil((center.z+dz)/S)
  let detail=sc>.45
