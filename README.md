@@ -1,12 +1,16 @@
-# After Everyone
+# After Everyone · Blackout
 
 [Play in Chrome](https://tbenitz.github.io/After-Everyone/) · [Asset and engine credits](CREDITS.md)
 
-The coffee is still warm at June Café. The last bus is standing in the street with nobody at the wheel. Follow eight recordings across Kestrel County to find out where everybody went.
+At 7:12 the whole county vanished. Six days later, the phone in your sister’s café starts ringing.
 
 ## First steps
 
-Click **Start exploring**. Face the amber diamond above the café entrance, walk to the door and press **E**. Inside, go to the little orange recorder on the floor and press **E** again. Its signal gets faster as you approach. Press **Return to street** after reading, or look behind you for the exit. Get close to the red car and press **E**. The map is north-up.
+Choose **Begin Blackout** and walk straight toward June Café. The doors open automatically. Follow the amber diamond to the breaker on the back wall, press **E**, then turn on the breakers that add up to 12 A.
+
+You can walk out the same way you came in. Stand close to the red sports car and press **E** to drive. The mini-map shows a suggested street route. The arrow points directly toward the destination. Press **M** for a larger map or **J** to check your next task.
+
+## Controls
 
 | Keys | Action |
 | --- | --- |
@@ -14,25 +18,32 @@ Click **Start exploring**. Face the amber diamond above the café entrance, walk
 | Mouse | Look around or orbit a vehicle. Drag if the pointer is unlocked |
 | Arrow keys | Move and turn without capturing the mouse |
 | I and K | Tilt up and down on foot |
-| E | Use doors, stairs and recorders, drive or leave a stopped vehicle |
-| Shift or Space | Run or jump on foot. Space brakes in a vehicle |
+| E | Interact with an object, use stairs, get in or leave a stopped vehicle |
+| Shift | Run on foot or boost a vehicle after restoring transit power |
+| Space | Jump, brake or pull the generator starter |
 | C | Switch between chase, road and high driving views |
-| T | Start or cancel an eight-gate time trial in a vehicle |
-| M | Map, route, custom destination or reset pin |
-| J | Read recovered recordings and optional memories |
+| T | Start or cancel an eight-gate time trial outside the rescue run |
+| M | View the map, set a custom destination or reset your pin |
+| J | Read your journal, review keepsakes or replay a completed ending |
 | F and H | Toggle light or sound the horn |
-| P | Pause, controls, graphics, time and weather |
+| P | Pause, change graphics, time or weather |
 | V and U | Toggle sound or hide the HUD |
-| R | Recover on a nearby road or return to the lobby |
+| R | Recover on a nearby road or near the floor entrance |
 
-## The world
+## The rescue
 
-Explore a 15.36 km square procedural road network with city centers, wooded blocks, residential streets, garages and public buildings. Every building has a front entrance and furnished floor layouts. Entering a door or using stairs switches to a separate interior. Every parked vehicle can be driven. The nine vehicle types have distinct handling, with a road camera instead of modeled cockpits. The vehicles use static body meshes, with simplified suspension, wheels and collisions.
+Eight chapters lead from a café blackout to a risky decision at Kestrel FM. Retrieve a trauma kit, drive the emergency relay route, find June in room 206, start a generator and reconnect the county grid. The 50-second relay challenge is optional. Finishing after the timer still advances the story.
 
-Search for 12 optional memory texts. Finish the story to see one of two endings and continue exploring. You can replay the choice in the journal. Recordings are presented as text with synthesized radio sound effects. The trial clock only runs during play. The trial itself and custom map pins reset on reload.
+Restoring clinic power grants a spare cell and a ground-floor search in daylight. Restoring transit power unlocks faster driving and sends you to the third floor at night. Gather three anchors from keepsakes and bonus cells to unlock a third ending. You can continue exploring the empty county after the ending. The ending itself is told in text.
+
+## The county
+
+Kestrel is a 15.36 km square procedural world. Its twelve building types combine six basic interior plans, alternate room functions, photographed materials and different storefronts. Layouts and architectural parts recur. Street-level interiors occupy the building footprint in the same 3D world as the sidewalk. The game prepares the nearest interior as you approach, with no separate scene or transition at the front door. Upper floors use a stairs menu. Windows use scenic textures. All nine vehicle types can be driven, with simplified handling and exterior models.
 
 ## Performance and saves
 
-Use Chrome with WebGL 2 and hardware acceleration. Performance mode reduces detail and turns off sun shadows. Automatic resolution adapts as you play. The game stores progress, parked vehicles, settings and trial records in IndexedDB in the current browser. Online and file copies have separate saves. Clearing site data erases the save. The game does not require an account or game server.
+Use Chrome with WebGL and graphics acceleration. Press **P** and select **Performance** to reduce detail and turn off sun shadows. Automatic resolution adapts during play. Nearby blocks use instancing. The renderer skips street geometry when the doorway is out of view from inside.
 
-The static version uses index.html, game.js, images.js and models.js together. The renderer uses repeated geometry, vegetation cards and a moving window of nearby blocks. Architecture and road layouts are procedural. Source assets from all four collections are listed in the credits.
+Blackout starts a separate campaign and leaves the earlier recorder-story save untouched. The game stores progress, parked vehicles, settings and trial records in IndexedDB when available. Online and offline saves are separate. Clearing site data erases local saves. The trial itself, puzzle inputs and custom map pins reset on reload.
+
+The static edition uses index.html, game.js, images.js, models.js and extras.js in the same directory. All game resources are bundled. No account or game server is required.

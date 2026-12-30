@@ -60,6 +60,59 @@ After Everyone includes browser-optimized adaptations. Model files use embedded 
 
 Asset licenses — [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Trademarks and other third-party rights are separate.
 
+
+## Interior furnishings and story models
+
+The following models were adapted from [Game Assets](https://github.com/tbenitz/Game-Assets) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- [Portable Generator](https://mint.gg/free-3d-models/portable-generator) by Mint · CC0
+- [Red Metal Toolbox](https://mint.gg/free-3d-models/red-metal-toolbox) by Mint · CC0
+- [Realistic Woman](https://mint.gg/free-3d-models/realistic-woman) by Mint · CC0
+- [Cafe Bistro Table](https://mint.gg/free-3d-models/cafe-bistro-table) by Mint · CC0
+- [Stackable Cafe Chair](https://mint.gg/free-3d-models/stackable-cafe-chair) by Mint · CC0
+- [Blue Velvet Sofa](https://mint.gg/free-3d-models/blue-velvet-sofa) by Mint · CC0
+- [Chesterfield Sofa](https://mint.gg/free-3d-models/chesterfield-sofa) by Mint · CC0
+- [Leather Armchair](https://mint.gg/free-3d-models/leather-armchair) by Mint · CC0
+- [Upholstered Queen Bed](https://mint.gg/free-3d-models/upholstered-queen-bed) by Mint · CC0
+- [Blue Painted Nightstand](https://polyhaven.com/a/painted_wooden_nightstand) by Kirill Sannikov via Poly Haven · CC0
+- [Table Lamp](https://mint.gg/free-3d-models/bedside-table-lamp) by Mint · CC0
+- [Computer Monitor](https://mint.gg/free-3d-models/desktop-computer-monitor) by Mint · CC0
+- [Office Desk Phone](https://mint.gg/free-3d-models/office-desk-phone) by Mint · CC0
+- [Vintage CRT Television](https://mint.gg/free-3d-models/vintage-crt-television) by Mint · CC0
+- [Mini Fridge](https://mint.gg/free-3d-models/mini-fridge) by Mint · CC0
+- [Metal Filing Cabinet](https://mint.gg/free-3d-models/metal-filing-cabinet) by Mint · CC0
+- [Supermarket Shelf Unit](https://mint.gg/free-3d-models/supermarket-shelf-unit) by Mint · CC0
+- [Rolling Bar Cart](https://mint.gg/free-3d-models/rolling-bar-cart) by Mint · CC0
+- [Wooden Ladder Plant Shelf](https://mint.gg/free-3d-models/wooden-ladder-plant-shelf) by Mint · CC0
+- [Industrial Factory Pendant Lamp](https://polyhaven.com/a/hanging_industrial_lamp) by Kuutti Siitonen via Poly Haven · CC0
+- [Wooden Bar Stool](https://mint.gg/free-3d-models/wooden-bar-stool) by Mint · CC0
+- [Metal Bunk Bed](https://mint.gg/free-3d-models/metal-bunk-bed) by Mint · CC0
+
+The [patched teddy bear](./extras.js) is an original model made for *After Everyone*.
+
+## Photographed architectural surfaces from Poly Haven
+
+- [Brick Wall 005](https://polyhaven.com/a/brick_wall_005) by Dario Barresi, Dimitrios Savva · CC0
+- [Yellow Bricks](https://polyhaven.com/a/yellow_bricks) by Rob Tuytel · CC0
+- [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) by Dimitrios Savva, Rico Cilliers · CC0
+- [Stone Wall 03](https://polyhaven.com/a/stone_wall_03) by eye-candy.xyz · CC0
+- [Wood Plank Wall](https://polyhaven.com/a/wood_plank_wall) by Dimitrios Savva · CC0
+- [Corrugated Iron 02](https://polyhaven.com/a/corrugated_iron_02) by Jenelle van Heerden, Sergej Majboroda · CC0
+- [Wooden Floor 02](https://polyhaven.com/a/wooden_floor_02) by Charlotte Baglioni, Rico Cilliers · CC0
+- [Dirty Carpet](https://polyhaven.com/a/dirty_carpet) by Rohit Seervi · CC0
+- [Marble 01](https://polyhaven.com/a/marble_01) by Rob Tuytel · CC0
+- [Denim Fabric](https://polyhaven.com/a/denim_fabric) by Rob Tuytel · CC0
+- [Long White Tiles](https://polyhaven.com/a/long_white_tiles) by Jenelle van Heerden, Sergej Majboroda · CC0
+
+## Framed landscapes from Photoreal-Skies-HDRI
+
+- [Alps Field](https://polyhaven.com/a/alps_field) by Andreas Mischok · CC0
+- [Cedar Bridge Sunset 1](https://polyhaven.com/a/cedar_bridge_sunset_1) by Dario Barresi · CC0
+- [Ansteys Beach Evening](https://polyhaven.com/a/ansteys_beach_evening) by Dario Barresi, Jarod Guest · CC0
+- [Autumn Forest 02](https://polyhaven.com/a/autumn_forest_02) by Andreas Mischok · CC0
+- [Greenwich Park 02](https://polyhaven.com/a/greenwich_park_02) by Andreas Mischok · CC0
+- [Autumn Park](https://polyhaven.com/a/autumn_park) by Sergej Majboroda · CC0
+
 ## Three.js r146 and GLTFLoader
 
 The MIT License
