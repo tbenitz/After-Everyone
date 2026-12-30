@@ -5127,7 +5127,7 @@ renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapp
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
 let resolution=1,quality=1,tex={},models={},materials={},batches={},templates={},lighting=[],sky,skyMat,rainfall,shaft
 function resize(){let q=Math.min(1,Math.sqrt([510000,960000,1800000][quality]/(innerWidth*innerHeight)))*resolution;renderer.setSize(Math.round(innerWidth*q),Math.round(innerHeight*q),false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize()
+addEventListener('resize',()=>{resize();if($('loading').hidden&&mode!=='play')renderer.render(inside?room:world,camera)});resize()
 const sun=new T.DirectionalLight(0xffe4b8,2.1),dome=new T.HemisphereLight(0xcbe0ff,0xb8ab90,1.48),skyColor=C(0xbbc9c8)
 world.add(dome,sun,sun.target);world.fog=new T.Fog(0xc1cbc6,64,226)
 sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:185});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.06;sun.shadow.bias=-.00025;sun.shadow.radius=2
@@ -5193,7 +5193,7 @@ function slab(k,t,scaleX,scaleY,opt={}){
  m.customProgramCacheKey=()=>k;material(k,m,plane,false)
 }
 function makeMaterials(){
- materials.tail=new T.MeshBasicMaterial({color:0xa10006,toneMapped:false})
+ materials.tail=new T.MeshBasicMaterial({color:0xb91110,toneMapped:false,map:paint(128,32,(c,w,h)=>{c.fillStyle='#381d20';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(2,3,124,6);c.fillRect(2,21,124,6);for(let i=2;i<128;i+=7)c.fillRect(i,12,4,7)})})
  materials.plate=new T.MeshBasicMaterial({map:paint(256,100,(c,w,h)=>{c.fillStyle='#d7dbce';c.fillRect(0,0,w,h);c.fillStyle='#26523d';c.fillRect(0,0,w,14);c.font='bold 54px monospace';c.fillText('AE-0712',11,76)})})
  material('box',new T.MeshLambertMaterial());material('lit',new T.MeshBasicMaterial(),cube,false)
  material('line',new T.MeshLambertMaterial({transparent:true,opacity:.66}),plane,false)
@@ -5567,12 +5567,9 @@ function spawnVehicle(c){
  player=at(c.x,c.z);yaw=c.a;velocity=steer=orbit=camTilt=0;pitch=-.025;walking=false
  let [id,,w,h,d]=cars[c.k];carObj=model(id,w,h,d);world.add(carObj)
  if(car.k===0){
- for(let i of [-1,1]){
-  let brake=new T.Mesh(cube,materials.tail)
-  brake.position.set(i*.284,.645,-.49);brake.scale.set(.26,.062,.023);brake.rotation.y=-i*.34
-  carObj.add(brake)
- }
- let plate=new T.Mesh(plane,materials.plate);plate.position.set(0,.305,-.505);plate.rotation.y=pi;plate.scale.set(.225,.123,1);carObj.add(plate)
+  let vehicle=carObj;world.remove(vehicle);carObj=new T.Group();carObj.add(vehicle);world.add(carObj)
+  if(!rearParts)rearParts=fitRear(vehicle,w,h,d)
+  for(let obj of rearParts)carObj.add(obj.clone())
  }
  carShadow=new T.Mesh(plane,materials.ao);carShadow.scale.set(w*1.8,d*1.39,1);world.add(carShadow)
  rebuild();cameraPose(0)
@@ -5618,7 +5615,7 @@ function cameraPose(dt){
  let [id,,w,h,d]=cars[car.k],y=offroad()?.133:.05
  carObj.position.set(x,y,z);carObj.rotation.set(0,pi-yaw,-steer*.034*clamp(velocity/13,-1,1),'YXZ')
  carShadow.position.set(x,y+.023,z);carShadow.rotation.set(-pi/2,pi-yaw,0,'YXZ')
- materials.tail.color.set(keys('Space','KeyS')?0xff2208:0xa10006);carObj.visible=camMode!==1
+ materials.tail.color.set(keys('Space','KeyS')?0xff3e17:0xb91110);carObj.visible=camMode!==1
  let a=yaw+orbit
  if(camMode===1){camera.position.set(x+sin(yaw)*d*.28,h*.84+y,z-cos(yaw)*d*.28);camera.rotation.set(camTilt-.05,-a,0,'YXZ')}
  else{
@@ -5759,6 +5756,28 @@ function checkRace(){
  let best=state.best[car.k]=Math.min(state.best[car.k]||Infinity,result)
  stopRace();save();notify('Finished in '+result.toFixed(1)+'s  ·  Best in this vehicle '+best.toFixed(1)+'s')
  }else placeGate()
+}
+
+// Project each decal over the back of the actual mesh in metres.
+let rearParts=null
+function fitRear(carMesh,w,h,d){
+ carMesh.updateMatrixWorld(true)
+ const ray=new T.Raycaster(),forward=V(0,0,1),parts=[]
+ function decal(x,y,width,height,material){
+  let g=new T.PlaneGeometry(width,height,12,4);g.rotateY(pi)
+  let p=g.attributes.position
+  for(let j=0;j<p.count;j++){
+   const px=p.getX(j)+x,py=p.getY(j)+y
+   ray.set(V(px,py,-d),forward)
+   const hit=ray.intersectObject(carMesh,true)[0]
+   if(!hit||hit.point.z>-.32*d){g.dispose();return}
+   p.setXYZ(j,px,py,hit.point.z-.012)
+  }
+  g.computeVertexNormals();parts.push(new T.Mesh(g,material))
+ }
+ for(let i of [-1,1])decal(i*.28*w,.59*h,.265*w,.052*h,materials.tail)
+ decal(0,.277*h,.222*w,.108*h,materials.plate)
+ return parts
 }
 
 ;
